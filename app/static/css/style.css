@@ -1,0 +1,435 @@
+/* SysView Linux Server Manager - Custom Styles */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-main: #101214;
+    --bg-card: #181b1e;
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+
+html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #101214 !important;
+    background-image: 
+        radial-gradient(circle at 12% 10%, rgba(79, 157, 148, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 88% 12%, rgba(108, 142, 191, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(24, 27, 30, 0.65) 0%, transparent 70%),
+        radial-gradient(circle at 85% 88%, rgba(79, 157, 148, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 15% 85%, rgba(111, 174, 124, 0.05) 0%, transparent 50%) !important;
+    background-attachment: fixed !important;
+    background-size: 100vw 100vh !important;
+    color: #e6e8eb;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#mainView, main {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Scrollbars personalizadas estilo Aubergine */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+::-webkit-scrollbar-track {
+    background: #101214;
+}
+::-webkit-scrollbar-thumb {
+    background: #272b30;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3a3f45;
+}
+
+/* Ocultar scrollbar mantendo scroll */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+#serverHostname {
+    color: #e6e8eb !important;
+    -webkit-text-fill-color: #e6e8eb !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+}
+
+/* Glassmorphism e Efeitos iOS Ultra-Polished - Tema Aubergine & Flame */
+.glass-panel {
+    background: rgba(24, 27, 30, 0.78) !important;
+    backdrop-filter: blur(28px) saturate(115%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(115%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.glass-card {
+    background: rgba(24, 27, 30, 0.75) !important;
+    backdrop-filter: blur(28px) saturate(115%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(115%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.05) !important;
+    border-radius: 20px;
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(79, 157, 148, 0.28) !important;
+    box-shadow: 0 16px 42px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.07) !important;
+}
+
+/* iOS Header Frosted Blur */
+.ios-header {
+    background: rgba(16, 18, 20, 0.86) !important;
+    backdrop-filter: blur(28px) saturate(115%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(115%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding-top: max(env(safe-area-inset-top), 12px) !important;
+}
+
+/* iOS Floating Dock Bottom Bar */
+.ios-bottom-nav {
+    background: rgba(16, 18, 20, 0.90) !important;
+    backdrop-filter: blur(32px) saturate(115%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(115%) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding-bottom: max(env(safe-area-inset-bottom), 6px) !important;
+}
+
+/* Feedback Tátil iOS (Haptic Press) */
+.ios-touch {
+    transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.12s ease;
+}
+.ios-touch:active {
+    transform: scale(0.94);
+    opacity: 0.88;
+}
+
+/* Toasts iOS */
+#toast-container {
+    position: fixed;
+    top: max(env(safe-area-inset-top), 16px);
+    right: 16px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    padding: 12px 18px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(24px) saturate(115%);
+    -webkit-backdrop-filter: blur(24px) saturate(115%);
+    box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.7), inset 0 1px 1px 0 rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes toast-in {
+    from {
+        transform: translateY(-20px) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.toast-success {
+    background: rgba(29, 52, 36, 0.92);
+    border: 1px solid rgba(111, 174, 124, 0.45);
+    color: #d7ecdc;
+}
+
+.toast-error {
+    background: rgba(62, 31, 31, 0.92);
+    border: 1px solid rgba(201, 106, 106, 0.45);
+    color: #f4dada;
+}
+
+.toast-info {
+    background: rgba(24, 48, 45, 0.92);
+    border: 1px solid rgba(79, 157, 148, 0.45);
+    color: #d4ebe8;
+}
+
+.toast-warning {
+    background: rgba(61, 47, 24, 0.92);
+    border: 1px solid rgba(209, 168, 90, 0.45);
+    color: #f3e9cc;
+}
+
+/* Modais iOS com Efeito de Vidro */
+.modal-glass {
+    background: rgba(24, 27, 30, 0.92) !important;
+    backdrop-filter: blur(36px) saturate(115%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(115%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Estilização para o Terminal Web */
+.xterm {
+    padding: 8px 10px;
+    height: 100%;
+    width: 100%;
+}
+
+.xterm-viewport {
+    background-color: transparent !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    scrollbar-width: thin;
+    scrollbar-color: #4f9d94 #101214;
+}
+
+.xterm-viewport::-webkit-scrollbar {
+    width: 7px;
+}
+.xterm-viewport::-webkit-scrollbar-track {
+    background: #101214;
+}
+.xterm-viewport::-webkit-scrollbar-thumb {
+    background: #3a3f45;
+    border-radius: 4px;
+}
+.xterm-viewport::-webkit-scrollbar-thumb:hover {
+    background: #4f9d94;
+}
+
+.terminal-fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 60 !important;
+    background: #101214 !important;
+    padding: 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    width: 100vw !important;
+    margin: 0 !important;
+}
+
+.terminal-fullscreen #terminalContainers {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+/* Abas ativas com gradiente Ubuntu */
+.tab-active-pill {
+    background: rgba(79, 157, 148, 0.20) !important;
+    border: 1px solid rgba(79, 157, 148, 0.38) !important;
+    color: #7ec0b8 !important;
+    box-shadow: none !important;
+}
+
+/* Status Badges */
+.badge-online {
+    position: relative;
+}
+.badge-online::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #6fae7c;
+    margin-right: 6px;
+    box-shadow: 0 0 6px rgba(111, 174, 124, 0.55);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* Visualizadores de Log Monospaçados */
+#containerLogsBody, #serviceLogsBody {
+    font-family: 'JetBrains Mono', monospace;
+    scrollbar-width: thin;
+    scrollbar-color: #3a3f45 #101214;
+}
+
+/* Texto principal em cinza-claro (branco puro cansa a vista em fundo escuro).
+   O QR Code do 2FA continua em fundo branco real (bg-white não é afetado). */
+.text-white { color: #e6e8eb !important; }
+.hover\:text-white:hover { color: #f4f5f7 !important; }
+
+
+/* ==========================================================================
+   MELHORIAS DE RESPONSIVIDADE E EXPERIÊNCIA NATIVA MOBILE (iOS / Android)
+   ========================================================================== */
+
+/* Suporte a Safe Area (Notch do iPhone, Barra Home do iOS, Dinamic Island) */
+:root {
+    --sat: env(safe-area-inset-top, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+}
+
+body {
+    padding-top: var(--sat);
+    padding-left: var(--sal);
+    padding-right: var(--sar);
+    touch-action: manipulation;
+}
+
+/* Header Seguro Mobile */
+.ios-header {
+    background: rgba(16, 18, 20, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Dock de Navegação Inferior Mobile Flutuante e Ergonômica */
+.ios-bottom-nav {
+    background: rgba(20, 23, 26, 0.92) !important;
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding-bottom: calc(0.4rem + var(--sab)) !important;
+    box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Espaçador para o conteúdo não ficar sob a dock no mobile */
+@media (max-width: 767px) {
+    main {
+        padding-bottom: calc(4.5rem + var(--sab)) !important;
+    }
+    
+    /* Tabelas responsivas com rolagem suave por toque */
+    .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .overflow-x-auto::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Modais em tela cheia / gaveta estilo bottom sheet em telas muito pequenas */
+    .mobile-modal-sheet {
+        align-items: flex-end !important;
+        padding: 0 !important;
+    }
+    .mobile-modal-sheet > div {
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        max-height: 90dvh !important;
+    }
+
+    /* Aumentar área de clique (touch target mínimo 44x44px do padrão Apple HIG) */
+    button, input, select {
+        min-height: 38px;
+    }
+    .mobile-tab-btn {
+        min-height: 44px;
+    }
+}
+
+/* Animação suave para Drawer / Gaveta Lateral Mobile */
+#mobileSidebarDrawer {
+    transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.28s ease;
+}
+
+/* Toque com feedback háptico visual no mobile */
+.ios-touch:active {
+    transform: scale(0.96);
+    opacity: 0.85;
+}
+
+
+/* ==========================================================================
+   TERMINAL WEB 100% RESPONSIVO & TOUCH-FRIENDLY (MOBILE & TABLET)
+   ========================================================================== */
+
+#tabTerminal:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - 130px);
+}
+
+@media (max-width: 767px) {
+    #tabTerminal:not(.hidden) {
+        min-height: calc(100dvh - 120px - var(--sab, 0px));
+        margin-bottom: 0.5rem;
+    }
+
+    #terminalContainers {
+        height: 52dvh !important;
+        min-height: 280px !important;
+        max-height: calc(100dvh - 240px) !important;
+        padding: 4px !important;
+    }
+
+    /* O container xterm e sua viewport ocupam 100% da área */
+    .xterm {
+        padding: 4px !important;
+        height: 100% !important;
+        width: 100% !important;
+    }
+
+    .xterm .xterm-viewport {
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* Barra de controle no mobile: compacta e sem quebra feia */
+    #tabTerminal .glass-card {
+        padding: 6px 10px !important;
+    }
+}
+
+/* Modo Tela Cheia no Terminal */
+.terminal-fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 100 !important;
+    background: #101214 !important;
+    padding: calc(6px + var(--sat, 0px)) 8px calc(8px + var(--sab, 0px)) 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    width: 100vw !important;
+    margin: 0 !important;
+}
+
+.terminal-fullscreen #terminalContainers {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    border-radius: 8px !important;
+}
+
+.terminal-fullscreen .xterm {
+    height: 100% !important;
+}
